@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tablón Universitario</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="light">
+    <header>
+      <div class="logo">
+        <i class="fa-solid fa-bullhorn"></i>
+        <span>Tablón Universitario</span>
+      </div>
+      <div class="header-controls">
+        <button class="theme-toggle" onclick="toggleTheme()">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <div id="auth-controls"></div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Mantente Informado</h1>
+      <p>
+        Anuncios, eventos y vacantes importantes para la comunidad académica
+      </p>
+    </section>
+
+    <div id="stats-section" class="stats-container hidden"></div>
+
+    <div class="search-container">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Buscar anuncios..."
+          onkeyup="handleSearch()"
+        />
+      </div>
+    </div>
+
+    <section class="filters-container">
+      <div class="category-buttons">
+        <button class="filter-btn active" onclick="filterCategory('all', this)">
+          <i class="fa-solid fa-list"></i> Todos
+        </button>
+        <button
+          class="filter-btn"
+          onclick="filterCategory('importantes', this)"
+        >
+          <i class="fa-solid fa-star"></i> Importantes
+        </button>
+        <button class="filter-btn" onclick="filterCategory('generales', this)">
+          <i class="fa-solid fa-circle-info"></i> Generales
+        </button>
+        <button class="filter-btn" onclick="filterCategory('eventos', this)">
+          <i class="fa-solid fa-calendar-days"></i> Eventos
+        </button>
+        <button class="filter-btn" onclick="filterCategory('vacantes', this)">
+          <i class="fa-solid fa-briefcase"></i> Vacantes
+        </button>
+      </div>
+
+      <div class="major-select-container">
+        <label>Filtrar por Carrera:</label>
+        <select id="majorFilter" class="major-select" onchange="renderFeed()">
+          <option value="all">Todas las Carreras</option>
+          <option value="Sistemas Computacionales">
+            Sistemas Computacionales
+          </option>
+          <option value="Gastronomía">Gastronomía</option>
+          <option value="Ingeniería Civil">Ingeniería Civil</option>
+          <option value="Mecatrónica">Mecatrónica</option>
+          <option value="Gestión Empresarial">Gestión Empresarial</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="feed-grid" class="grid-container"></div>
+
+    <div id="modal-login" class="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>Iniciar Sesión</h2>
+          <button class="close-modal" onclick="closeModal('modal-login')">
+            &times;
+          </button>
+        </div>
+        <div class="modal-actions">
+          <button
+            onclick="login('admin')"
+            class="btn btn-login btn-block btn-login-admin"
+          >
+            <i class="fa-solid fa-user-shield"></i> Soy Administrador
+          </button>
+          <button
+            onclick="login('alumno')"
+            class="btn btn-login btn-block btn-login-alumno"
+          >
+            <i class="fa-solid fa-user-graduate"></i> Soy Alumno
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-create" class="modal-overlay">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>Publicar Anuncio</h2>
+          <button class="close-modal" onclick="closeModal('modal-create')">
+            &times;
+          </button>
+        </div>
+        <form onsubmit="handlePublish(event)">
+          <div class="form-group">
+            <label>Título</label>
+            <input
+              type="text"
+              id="post-title"
+              class="form-control"
+              required
+              placeholder="Ej. Suspensión de labores"
+            />
+          </div>
+          <div class="form-group">
+            <label>Descripción</label>
+            <textarea
+              id="post-desc"
+              class="form-control"
+              required
+              placeholder="Detalles del anuncio..."
+            ></textarea>
+          </div>
+          <div class="form-group form-row">
+            <div>
+              <label>Categoría</label>
+              <select id="post-cat" class="form-control">
+                <option value="generales">General</option>
+                <option value="importantes">Importante</option>
+                <option value="eventos">Evento</option>
+                <option value="vacantes">Vacante</option>
+              </select>
+            </div>
+            <div>
+              <label>Carrera Dirigida</label>
+              <select id="post-major" class="form-control">
+                <option value="Todas">Todas</option>
+                <option value="Sistemas Computacionales">Sistemas</option>
+                <option value="Gastronomía">Gastronomía</option>
+                <option value="Ingeniería Civil">Ing. Civil</option>
+                <option value="Mecatrónica">Mecatrónica</option>
+                <option value="Gestión Empresarial">Gestión</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Programar Publicación (Opcional)</label>
+            <input type="datetime-local" id="post-date" class="form-control" />
+            <small class="help-text"
+              >Si dejas esto vacío, se publica ahora mismo.</small
+            >
+          </div>
+          <button type="submit" class="btn btn-publish btn-block">
+            <i class="fa-solid fa-paper-plane"></i> Publicar
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
