@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tecnológico Superior de Jalisco</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-theme="light">
+    <div class="bg-decoration"></div>
+
+    <header>
+      <div class="logo-wrapper">
+        <img
+          src="logo.jpg"
+          class="official-logo-img"
+          alt="Logo Tec"
+          onerror="this.style.display='none'; document.getElementById('logo-text').style.display='flex'"
+        />
+
+        <div id="logo-text" class="logo-text-fallback" style="display: none">
+          <div class="logo-icon-box">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div class="logo-titles">
+            <span class="logo-title-main">Tecnológico Superior</span>
+            <span class="logo-title-sub">de Jalisco</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div id="weather-widget" class="weather-pill">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+        </div>
+
+        <div class="header-controls">
+          <button
+            class="theme-toggle btn-icon"
+            onclick="toggleTheme()"
+            title="Cambiar tema"
+          >
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <div id="auth-controls"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-modern">
+      <div class="hero-overlay"></div>
+      <div class="hero-content-wrapper">
+        <div class="hero-text fade-in-up">
+          <span class="badge-hero">Portal Oficial</span>
+          <h1>Comunidad Estudiantil</h1>
+          <p>
+            El espacio digital para enterarte de avisos, eventos y convocatorias
+            de tu campus.
+          </p>
+
+          <div class="search-hero shadow-hover">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Buscar noticias, carreras o eventos..."
+              onkeyup="handleSearch()"
+            />
+          </div>
+        </div>
+
+        <div class="hero-carousel" id="hero-carousel">
+          <div class="carousel-placeholder">
+            <i class="fa-solid fa-newspaper"></i>
+            <p>Cargando noticias destacadas...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters-container">
+      <div class="filter-header">
+        <h3><i class="fa-solid fa-filter"></i> Filtrar Contenido</h3>
+      </div>
+      <div class="filters-box shadow-sm">
+        <div class="category-buttons">
+          <button
+            class="filter-btn active"
+            onclick="filterCategory('all', this)"
+          >
+            Todo
+          </button>
+          <button
+            class="filter-btn badge-importante"
+            onclick="filterCategory('importantes', this)"
+          >
+            Importantes
+          </button>
+          <button
+            class="filter-btn badge-general"
+            onclick="filterCategory('generales', this)"
+          >
+            Generales
+          </button>
+          <button
+            class="filter-btn badge-evento"
+            onclick="filterCategory('eventos', this)"
+          >
+            Eventos
+          </button>
+          <button
+            class="filter-btn badge-vacante"
+            onclick="filterCategory('vacantes', this)"
+          >
+            Vacantes
+          </button>
+        </div>
+
+        <div class="major-select-wrapper">
+          <i class="fa-solid fa-graduation-cap select-icon"></i>
+          <select id="majorFilter" class="major-select" onchange="renderFeed()">
+            <option value="all">Ver todas las carreras</option>
+            <optgroup label="Licenciaturas">
+              <option value="Licenciatura en Gastronomía">
+                Lic. en Gastronomía
+              </option>
+              <option value="Arquitectura">Arquitectura</option>
+            </optgroup>
+            <optgroup label="Ingenierías">
+              <option value="Ingeniería en Sistemas Computacionales">
+                Ing. Sistemas Computacionales
+              </option>
+              <option value="Ingeniería Industrial">Ing. Industrial</option>
+              <option value="Ingeniería Electrónica">Ing. Electrónica</option>
+              <option value="Ingeniería Electromecánica">
+                Ing. Electromecánica
+              </option>
+              <option value="Ingeniería en Gestión Empresarial">
+                Ing. Gestión Empresarial
+              </option>
+              <option value="Ingeniería Civil">Ing. Civil</option>
+            </optgroup>
+            <optgroup label="Posgrados">
+              <option value="Maestría en Sistemas Computacionales">
+                Maestría en Sistemas
+              </option>
+              <option value="Maestría en Ingeniería Electrónica">
+                Maestría en Electrónica
+              </option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div id="feed-grid" class="grid-container"></div>
+
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h3>Tecnológico Superior de Jalisco</h3>
+          <p>
+            Formando líderes para el futuro de México a través de la innovación
+            y la tecnología.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Enlaces Rápidos</h4>
+          <a href="#">Calendario Escolar</a>
+          <a href="#">Reglamento Estudiantil</a>
+          <a href="#">Buzón de Quejas</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <p><i class="fa-solid fa-location-dot"></i> Zapopan, Jalisco</p>
+          <p><i class="fa-solid fa-phone"></i> (33) 1234-5678</p>
+          <div class="social-links">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2025 Tecnológico Superior de Jalisco. Todos los derechos
+          reservados.
+        </p>
+      </div>
+    </footer>
+
+    <div id="modal-login" class="modal-overlay">
+      <div class="modal slide-in">
+        <div class="modal-header">
+          <h2>Bienvenido</h2>
+          <button class="close-modal" onclick="closeModal('modal-login')">
+            &times;
+          </button>
+        </div>
+        <p class="modal-desc">Selecciona tu perfil para ingresar</p>
+        <div class="modal-actions">
+          <button
+            onclick="login('admin')"
+            class="btn btn-login-admin shadow-sm"
+          >
+            <i class="fa-solid fa-user-shield"></i> Administrador
+          </button>
+          <button
+            onclick="login('alumno')"
+            class="btn btn-login-alumno shadow-sm"
+          >
+            <i class="fa-solid fa-user-graduate"></i> Alumno
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-create" class="modal-overlay">
+      <div class="modal modal-lg slide-in">
+        <div class="modal-header">
+          <h2><i class="fa-solid fa-pen-to-square"></i> Nueva Publicación</h2>
+          <button class="close-modal" onclick="closeModal('modal-create')">
+            &times;
+          </button>
+        </div>
+        <form onsubmit="handlePublish(event)" class="create-form">
+          <div class="form-cols">
+            <div class="form-col">
+              <div class="form-group">
+                <label>Título del Anuncio</label>
+                <input
+                  type="text"
+                  id="post-title"
+                  class="form-control"
+                  required
+                  placeholder="Ej. Conferencia de Diseño"
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Imágenes (Selecciona varias)</label>
+                <div
+                  class="file-upload-box"
+                  onclick="document.getElementById('post-image').click()"
+                >
+                  <input
+                    type="file"
+                    id="post-image"
+                    class="file-input-hidden"
+                    accept="image/*"
+                    multiple
+                    onchange="previewMultipleImages(this)"
+                  />
+                  <div
+                    id="image-preview-area"
+                    class="upload-content preview-grid"
+                  >
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <span class="upload-text">Clic para subir imágenes</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-col">
+              <div class="form-group">
+                <label>Categoría</label>
+                <select id="post-cat" class="form-control">
+                  <option value="generales">📌 General</option>
+                  <option value="importantes">⭐ Importante</option>
+                  <option value="eventos">📅 Evento</option>
+                  <option value="vacantes">💼 Vacante</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Dirigido a (Selección Múltiple):</label>
+                <div class="multi-select-box custom-scroll">
+                  <label class="checkbox-item select-all"
+                    ><input type="checkbox" name="majors" value="Todas" /> 🌍
+                    Todas las Carreras</label
+                  >
+                  <div class="separator">Licenciaturas</div>
+                  <label class="checkbox-item"
+                    ><input
+                      type="checkbox"
+                      name="majors"
+                      value="Licenciatura en Gastronomía"
+                    />
+                    Gastronomía</label
+                  >
+                  <label class="checkbox-item"
+                    ><input
+                      type="checkbox"
+                      name="majors"
+                      value="Arquitectura"
+                    />
+                    Arquitectura</label
+                  >
+                  <div class="separator">Ingenierías</div>
+                  <label class="checkbox-item"
+                    ><input
+                      type="checkbox"
+                      name="majors"
+                      value="Ingeniería en Sistemas Computacionales"
+                    />
+                    Ing. Sistemas</label
+                  >
+                  <label class="checkbox-item"
+                    ><input
+                      type="checkbox"
+                      name="majors"
+                      value="Ingeniería Industrial"
+                    />
+                    Ing. Industrial</label
+                  >
+                  <label class="checkbox-item"
+                    ><input
+                      type="checkbox"
+                      name="majors"
+                      value="Ingeniería Electrónica"
+                    />
+                    Ing. Electrónica</label
+                  >
+                  <label class="checkbox-item"
+                    ><input
+                      type="checkbox"
+                      name="majors"
+                      value="Ingeniería Electromecánica"
+                    />
+                    Ing. Electromecánica</label
+                  >
+                  <label class="checkbox-item"
+                    ><input
+                      type="checkbox"
+                      name="majors"
+                      value="Ingeniería en Gestión Empresarial"
+                    />
+                    Ing. Gestión</label
+                  >
+                  <label class="checkbox-item"
+                    ><input
+                      type="checkbox"
+                      name="majors"
+                      value="Ingeniería Civil"
+                    />
+                    Ing. Civil</label
+                  >
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Descripción</label>
+                <textarea
+                  id="post-desc"
+                  class="form-control"
+                  rows="5"
+                  required
+                  placeholder="Escribe todos los detalles aquí..."
+                  maxlength="1000"
+                  oninput="updateCounter(this)"
+                ></textarea>
+                <div class="char-counter" id="char-count">0 / 1000</div>
+              </div>
+
+              <div class="form-group">
+                <label>Fecha (Opcional)</label>
+                <input
+                  type="datetime-local"
+                  id="post-date"
+                  class="form-control"
+                />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-publish shadow-hover">
+            Publicar <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div
+      id="image-viewer"
+      class="lightbox-overlay"
+      onclick="closeImageViewer()"
+    >
+      <span class="lightbox-close">&times;</span>
+      <img id="lightbox-img" class="lightbox-content" />
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+    <button id="scroll-top" class="scroll-top-btn" onclick="scrollToTop()">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
